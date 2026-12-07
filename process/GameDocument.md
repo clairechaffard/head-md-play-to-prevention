@@ -1,4 +1,14 @@
 # The Secret of Saint Christophe 
+
+
+
+![help](image.png)
+
+
+
+
+
+
 ## Game Design Document
 Claire CHAFFARD Julianna CLARKE Emily SALM SAPORTA
 
