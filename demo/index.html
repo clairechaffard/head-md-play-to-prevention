@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Secret of Saint Christophe</title>
+
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/book.css">
+    <link rel="stylesheet" href="style/interactions.css">
+</head>
+
+<body>
+    <main id="game-container">
+        <section id="book-container">
+            <div id="book">
+                <div class="page" id="left-page">
+
+                    <div class="page-content" id="left-page-content">
+                        <!-- Dynamic content -->
+                    </div>
+
+                </div>
+
+                <div class="page" id="right-page">
+
+                    <div class="page-content" id="right-page-content">
+                        <!-- Dynamic content -->
+                    </div>
+
+                </div>
+
+
+                <nav id="book-navigation">
+
+                    <a id="classPage" href="src/class.html">
+                        Class Page
+                    </a>
+
+                    <a id="adminPage" href="src/admin.html">
+                        Admin Page
+                    </a>
+
+                    <a id="friendsPage" href="src/friends.html">
+                        Friends Page
+                    </a>
+
+                </nav>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <aside id="debug-panel">
+
+        <!-- TIMELINE max 7 minutes -->
+        <div id="timeline-controller">
+
+            <div class="timeline-header">
+                <span>Timeline</span>
+                <span id="timeline-time">00:00</span>
+            </div>
+
+        </div>
+
+
+        <!-- EVENTS LIST -->
+        <div id="events-panel">
+
+            <h3>Events</h3>
+
+            <ul id="events-list">
+                Kill Therese
+            </ul>
+
+        </div>
+
+    </aside>
+
+    <script src="src/book.js"></script>
+    <script src="src/post.js"></script>
+    <script src="src/navigation.js"></script>
+    <script src="src/timeline.js"></script>
+
+</body>
+
+</html>

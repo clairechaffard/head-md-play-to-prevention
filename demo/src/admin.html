@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ADMIN PAGE</title>
+
+    <link rel="stylesheet" href="../style/post.css">
+    <link rel="stylesheet" href="../style/book.css">
+    <link rel="stylesheet" href="../style/admin.css">
+
+
+</head>
+
+<body>
+    <main id="game-container">
+        <section id="book-container">
+            <div id="book">
+                <div class="page" id="left-page">
+
+                    <div class="page-content" id="left-page-content">
+                        <!-- Dynamic content -->
+                    </div>
+
+                </div>
+
+                <div class="page" id="right-page">
+
+                    <div class="page-content" id="right-page-content">
+                        <!-- Dynamic content -->
+                    </div>
+
+                </div>
+
+
+                <nav id="book-navigation">
+
+                    <a id="classPage" href="class.html">
+                        Class Page
+                    </a>
+
+                    <a id="adminPage" href="admin.html">
+                        Admin Page
+                    </a>
+
+                    <a id="friendsPage" href="friends.html">
+                        Friends Page
+                    </a>
+
+                    <button id="next-page" class="page-turn">
+                        →
+                    </button>
+
+                </nav>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- POST TEMPLATE -->
+
+    <template id="post-template">
+        <article class="post">
+
+            <header class="post-header">
+                <img class="post-profile-icon" src="" alt="">
+
+                <div class="post-author-info">
+                    <span class="post-username"></span>
+                    <span class="post-timestamp"></span>
+                </div>
+            </header>
+
+            <div class="post-content">
+                <p class="post-text"></p>
+            </div>
+
+            <footer class="post-actions">
+
+                <button class="comment-button">
+                    Comment <span class="comment-count">0</span>
+                </button>
+
+                <button class="prayer-button">
+                    Prayer <span class="prayer-count">0</span>
+                </button>
+
+            </footer>
+
+        </article>
+    </template>
+
+    <script src="../src/post.js"></script>
+    <script src="../src/timeline.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>
