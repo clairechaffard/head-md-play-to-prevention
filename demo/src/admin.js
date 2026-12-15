@@ -6,7 +6,7 @@ postsMAJ.createPost({
 
     x: 30,
     y: 10,
-    width: 72,
+    width: 68,
 
     username: "neonAngl",
 
