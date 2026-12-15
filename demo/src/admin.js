@@ -39,9 +39,9 @@ postsMAJ.createPost({
 
     id: "post_02",
 
-    page: "left",
+    page: "right",
 
-    x: 30,
+    x: 5,
     y: 10,
     width: 68,
 
@@ -51,11 +51,11 @@ postsMAJ.createPost({
 
     timestamp: "18:19 Monday October 3, 2005",
 
-    timelineTime: 1,
+    timelineTime: 5,
 
     text: "omg so weird i dreamed about pierre last night and that he was swimming at the beach and then when he got into the water he was like swimming so well like a fish and then when i got in the water he literally transformed into a huge whale and he swallowed me like noah and the whale and then i woke up just as he consumed me (●´ω｀●)",
 
-    comments: 2,
+    comments: 1,
 
     prayers: 12,
 
@@ -86,7 +86,7 @@ postsMAJ.createPost({
     page: "left",
 
     x: 30,
-    y: 30,
+    y: 10,
     width: 72,
 
     username: "qweenCece",
@@ -95,13 +95,13 @@ postsMAJ.createPost({
 
     timestamp: "11:53 Wednesday October 5, 2005",
 
-    delayAfterVisit: 5,
+    delayAfterVisit: 2,
 
     text: "therese where is the sticky note? we’re supposed to share everything here",
 
-    comments: 0,
+    comments: 1,
 
-    prayers: 0,
+    prayers: 13,
 
     commentEntries: [
         {
@@ -125,14 +125,14 @@ postsMAJ.createPost({
 
 postsMAJ.createPost({
 
-    id: "post_03",
+    id: "post_04",
 
     spread: 2,
-    page: "left",
+    page: "right",
 
-    x: 30,
-    y: 30,
-    width: 72,
+    x: 5,
+    y: 10,
+    width: 68,
 
     username: "neonAngl",
 
@@ -140,13 +140,13 @@ postsMAJ.createPost({
 
     timestamp: "11:53 Wednesday October 5, 2005",
 
-    delayAfterVisit: 5,
+    delayAfterVisit: 8,
 
     text: "[image of notebook, with his initials written everywhere all over the book]\n wrote this all last night. my hand hurts sooooo much but i’ll do it all for him.",
 
-    comments: 0,
+    comments: 2,
 
-    prayers: 0,
+    prayers: 10,
 
     commentEntries: [
         {
@@ -174,13 +174,13 @@ postsMAJ.createPost({
 
 postsMAJ.createPost({
 
-    id: "post_03",
+    id: "post_05",
 
-    spread: 2,
+    spread: 3,
     page: "left",
 
     x: 30,
-    y: 30,
+    y: 10,
     width: 72,
 
     username: "ⵜgardeniaⵜ",
@@ -193,7 +193,7 @@ postsMAJ.createPost({
 
     text: "I’m tired. it’s sinful. isn’t there just one thing that i don’t have to post here.",
 
-    comments: 0,
+    comments: 3,
 
     prayers: 0,
 
@@ -226,91 +226,6 @@ postsMAJ.createPost({
     }
 
 });
-
-
-
-
-
-
-
-
-
-
-
-
-postsMAJ.createPost({
-
-    id: "post_03",
-
-    spread: 2,
-    page: "left",
-
-    x: 30,
-    y: 30,
-    width: 72,
-
-    username: "qweenCece",
-
-    profileIcon: "../assets/profiles/default.jpg",
-
-    timestamp: "11:53 Wednesday October 5, 2005",
-
-    delayAfterVisit: 5,
-
-    text: "therese where is the sticky note? we’re supposed to share everything here",
-
-    comments: 0,
-
-    prayers: 0,
-
-    commentEntries: [
-        {
-            username: "qweencece",
-            date: "12:01 Wednesday October 5, 2005",
-            profileIcon: "../assets/profiles/default.jpg",
-            text: "Best idea of the century ^ o ^ "
-        },
-        {
-            username: "ⵜgardeniaⵜ",
-            date: "14:10 Wednesday October 5, 2005",
-            profileIcon: "../assets/profiles/default.jpg",
-            text: "Aren't you all obsessed ? "
-        }
-    ],
-
-    scriptedComment: {
-        username: "sparklizz",
-        date: "16:16 wednesday October 5, 2005",
-        profileIcon: "../assets/profiles/default.jpg",
-        text: "waouf"
-    }
-
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
