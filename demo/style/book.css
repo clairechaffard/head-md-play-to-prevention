@@ -1,3 +1,6 @@
+body {
+    margin: 0;
+}
 
 #game-container {
     width: 100vw;
@@ -5,12 +8,12 @@
 
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
 }
 
 #book-container {
-    width: 90vw;
-    max-width: 1200px;
+    width: 100vw;
+    max-width: 12000px;
 }
 
 #book {

@@ -9,10 +9,14 @@
 
     <link rel="stylesheet" href="../style/post.css">
     <link rel="stylesheet" href="../style/book.css">
+    <link rel="stylesheet" href="../style/comments.css">
     <link rel="stylesheet" href="../style/admin.css">
 
 
+
 </head>
+
+<!-- TODO Urgently : write and publish a post, focus on tab -->
 
 <body>
     <main id="game-container">
@@ -37,21 +41,26 @@
 
                 <nav id="book-navigation">
 
-                    <a id="classPage" href="class.html">
-                        Class Page
+                    <a id="classPage" class="book-tab" href="class.html">
+                        <img src="../assets/tabs/class.png" alt="Class Page">
                     </a>
 
-                    <a id="adminPage" href="admin.html">
-                        Admin Page
+                    <a id="adminPage" class="book-tab" href="admin.html">
+                        <img src="../assets/tabs/admin.png" alt="Admin Page">
                     </a>
 
-                    <a id="friendsPage" href="friends.html">
-                        Friends Page
+                    <a id="friendsPage" class="book-tab" href="friends.html">
+                        <img src="../assets/tabs/friends.png" alt="Friends Page">
                     </a>
 
-                    <button id="next-page" class="page-turn">
-                        →
-                    </button>
+                    <!-- PAGE TURN -->
+                    <a id="previous-page" class="page-turn" type="button" disabled>
+                        <img src="../assets/tabs/previous.png" alt="Previous page">
+                    </a>
+
+                    <a id="next-page" class="page-turn" type="button">
+                        <img src="../assets/tabs/next.png" alt="Next page">
+                    </a>
 
                 </nav>
 
@@ -82,18 +91,46 @@
 
             <footer class="post-actions">
 
-                <button class="comment-button">
-                    Comment <span class="comment-count">0</span>
-                </button>
+                <div class="post-action">
+                    <button class="comment-button" aria-label="Comment">
+                        <img src="../assets/posts/comments.png" alt="Comment">
+                    </button>
+                    <span class="comment-count">0</span>
+                </div>
 
-                <button class="prayer-button">
-                    Prayer <span class="prayer-count">0</span>
-                </button>
+                <div class="post-action">
+                    <button class="prayer-button" aria-label="Prayer">
+                        <img src="../assets/posts/prayer.png" alt="Prayer">
+                    </button>
+                    <span class="prayer-count">0</span>
+                </div>
 
             </footer>
 
         </article>
     </template>
+
+    <dialog id="comments-dialog" class="comments-dialog" aria-labelledby="comments-title">
+        <section class="comments-screen">
+            <header class="comments-header">
+                <h2 id="comments-title">Comments</h2>
+                <button id="comments-close" type="button" aria-label="Close comments">×</button>
+            </header>
+
+            <div id="comments-list" class="comments-list"></div>
+
+            <button id="comment-compose-button" class="comment-compose-button" type="button">
+                <img src="../assets/posts/pencil.png" alt="">
+            </button>
+
+            <section id="comment-actions" class="comment-actions" hidden>
+                <div class="comment-actions-buttons">
+                    <button id="comment-cancel" type="button">Cancel</button>
+                    <button id="comment-publish" type="button" disabled>Publish</button>
+                </div>
+            </section>
+        </section>
+    </dialog>
 
     <script src="../src/post.js"></script>
     <script src="../src/timeline.js"></script>

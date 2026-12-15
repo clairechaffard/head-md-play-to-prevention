@@ -1,0 +1,93 @@
+#book {
+    position: relative;
+}
+
+#book-navigation {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.book-tab {
+    position: absolute;
+
+    display: block;
+    width: 120px;
+
+    pointer-events: auto;
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.book-tab img {
+    display: block;
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+}
+
+#classPage {
+    top: 89%;
+    left: 55%;
+}
+
+#adminPage {
+    top: 99%;
+    left: 60%;
+}
+
+#friendsPage {
+    top: 89%;
+    left: 65%;
+}
+
+.book-tab:hover {
+    transform: translateY(-6px);
+}
+
+.page-turn {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition: transform 0.2s ease;
+}
+
+.page-turn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+#previous-page {
+    width: 150px;
+    top: 75%;
+    left: 11%;
+}
+
+#next-page {
+    width: 150px;
+    top: 75%;
+    right: 4%;
+}
+
+.page-turn:hover:not(:disabled) {
+    transform: scale(1.15);
+}
+
+.page-turn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

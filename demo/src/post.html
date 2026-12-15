@@ -1,9 +1,7 @@
-
 <template id="post-template">
 
     <article class="post">
 
-        <!-- HEADER -->
         <header class="post-header">
 
             <img class="post-profile-icon" src="" alt="">
@@ -15,23 +13,31 @@
 
         </header>
 
-        <!-- POST CONTENT -->
         <div class="post-content">
             <p class="post-text"></p>
         </div>
 
-        <!-- POST ACTIONS -->
         <footer class="post-actions">
 
-            <button class="comment-button">
-                Comment
-                <span class="comment-count">0</span>
-            </button>
+            <div class="post-action">
 
-            <button class="prayer-button">
-                Prayer
+                <button class="comment-button" aria-label="Comment">
+                    <img src="../assets/posts/comments.png" alt="Comment">
+                </button>
+
+                <span class="comment-count">0</span>
+
+            </div>
+
+            <div class="post-action">
+
+                <button class="prayer-button" aria-label="Prayer">
+                    <img src="../assets/posts/prayer.png" alt="Prayer">
+                </button>
+
                 <span class="prayer-count">0</span>
-            </button>
+
+            </div>
 
         </footer>
 

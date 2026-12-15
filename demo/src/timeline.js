@@ -13,12 +13,15 @@ const Timeline = {
 
     interval: null,
 
+    spreadStartTimes: {},
+
 
     // Start timeline
     play() {
 
         if (this.isPlaying) return;
 
+        this.enterSpread(postsMAJ.currentSpread);
         this.isPlaying = true;
 
         this.startTimestamp = Date.now() - this.currentTime * 1000;
@@ -40,15 +43,22 @@ const Timeline = {
 
         // Check all posts
         postsMAJ.posts.forEach(post => {
+            const spreadStartTime = this.spreadStartTimes[post.spread];
+            const shouldShow = post.delayAfterVisit === undefined
+                ? this.currentTime >= post.timelineTime
+                : spreadStartTime !== undefined
+                    && this.currentTime - spreadStartTime >= post.delayAfterVisit;
 
-            if (this.currentTime >= post.timelineTime) {
-
-                postsMAJ.showPost(post.id);
-
-            }
+            if (shouldShow) postsMAJ.showPost(post.id);
 
         });
 
+    },
+
+    enterSpread(spread) {
+        if (this.spreadStartTimes[spread] === undefined) {
+            this.spreadStartTimes[spread] = this.currentTime;
+        }
     },
 
 
@@ -68,6 +78,7 @@ const Timeline = {
         this.pause();
 
         this.currentTime = 0;
+        this.spreadStartTimes = {};
 
         postsMAJ.posts.forEach(post => {
 
