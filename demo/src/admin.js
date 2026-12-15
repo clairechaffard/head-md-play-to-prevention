@@ -53,7 +53,7 @@ postsMAJ.createPost({
 
     timelineTime: 5,
 
-    text: "omg so weird i dreamed about pierre last night and that he was swimming at the beach and then when he got into the water he was like swimming so well like a fish and then when i got in the water he literally transformed into a huge whale and he swallowed me like noah and the whale and then i woke up just as he consumed me (●´ω｀●)",
+    text: "omg so weird i dreamed about pierre last night and that he was swimming at the beach and then when he got into the water he was like swimming so well like a fish and then when i got in the water he literally transformed into a huge whale and he swallowed me like noah and the whale and then i woke up just as he consumed me \n (●´ω｀●)",
 
     comments: 1,
 
@@ -236,12 +236,12 @@ postsMAJ.configurePlayerPosts([
     {
         spread: 1,
         x: 8,
-        y: 48,
+        y: 60,
         width: 72,
         username: "sparklizz",
         profileIcon: "../assets/profiles/default.jpg",
         timestamp: "15:28 Saturday October 8, 2005",
-        text: "open my lips and my mouth will proclaim your praise \n Pierre, i never had \n The chance to study science \n like you have given", 
+        text: "open my lips and my mouth will proclaim your praise \n Pierre", 
         commentEntries: [
         {
             username: "qweencece",
@@ -255,12 +255,12 @@ postsMAJ.configurePlayerPosts([
     {
         spread: 2,
         x: 8,
-        y: 48,
+        y: 60,
         width: 72,
         username: "sparklizz",
         profileIcon: "../assets/profiles/default.jpg",
         timestamp: "9:36 Monday October 10, 2005",
-        text: "What do you think of Chantal Goya song ? "
+        text: "open my lips and my mouth will proclaim your praise ", 
     }, 
         {
         spread: 3,
@@ -270,7 +270,7 @@ postsMAJ.configurePlayerPosts([
         username: "sparklizz",
         profileIcon: "../assets/profiles/default.jpg",
         timestamp: "9:36 Monday October 17, 2005",
-        text: "miaou miaou"
+        text: "open my lips and my mouth will proclaim your praise ", 
     }, 
 
 ]);

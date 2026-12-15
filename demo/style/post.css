@@ -61,6 +61,13 @@
     display: none;
 }
 
+/* While the player's post is being typed it has no frame;
+   the gold lines appear once it is published. */
+.player-post-draft::before,
+.player-post-draft::after {
+    display: none;
+}
+
 .player-post-text {
     outline: none;
     white-space: pre-wrap;
@@ -144,6 +151,7 @@
 
 .comments-header h2 {
     margin: 0;
+    font-size: 21px;           /* browser default for h2 is 24px */
 }
 
 .comments-header button {
@@ -154,7 +162,7 @@
     border: 0;
     background: transparent;
     cursor: pointer;
-    font-size: 28px;
+    font-size: 25px;
 }
 
 .comments-list {
@@ -198,7 +206,7 @@
 }
 
 .comment-entry-heading time {
-    font-size: 12px;
+    font-size: 9px;
 }
 
 .comment-entry-content p {
@@ -294,7 +302,7 @@
 
 .comment-count,
 .prayer-count {
-    font-size: 14px;
+    font-size: 11px;
 }
 
 .post-action img {

@@ -1,9 +1,3 @@
-.eagle-lake-regular {
-  font-family: "Eagle Lake", serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
 #book {
     position: relative;
 }
@@ -151,7 +145,7 @@
     background: transparent;
 
     font-family: inherit;
-    font-size: 16px;
+    font-size: 13px;
     color: #30291f;
 
     cursor: pointer;

@@ -1,5 +1,16 @@
+.eagle-lake-regular {
+  font-family: "Eagle Lake", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
 body {
     margin: 0;
+    font-family: "Eagle Lake", serif;
+    font-size: 13px;           /* browser default is 16px */
+
+    /* blue silk behind the book; fills the window and stays put when scrolling */
+    background: #1d1f5c url("../assets/backgroundimg.png") center / cover no-repeat fixed;
 }
 
 #game-container {
