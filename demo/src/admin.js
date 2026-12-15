@@ -53,7 +53,7 @@ postsMAJ.createPost({
 
     timelineTime: 5,
 
-    text: "omg so weird i dreamed about pierre last night and that he was swimming at the beach and then when he got into the water he was like swimming so well like a fish and then when i got in the water he literally transformed into a huge whale and he swallowed me like noah and the whale and then i woke up just as he consumed me \n (●´ω｀●)",
+    text: "omg so weird i dreamed about pierre last night and that he was swimming at the beach and then when he got into the water he was like swimming so well like a fish and then when i got in the water he literally transformed into a huge whale and he swallowed me like noah and the whale and then i woke up just as he consumed me \n\n(●´ω｀●)",
 
     comments: 1,
 
