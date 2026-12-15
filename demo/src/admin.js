@@ -18,9 +18,9 @@ postsMAJ.createPost({
 
     text: "Just btw i saw that ⵜgardeniaⵜ and sparklizz didn’t make a Sunday devotion yet…",
 
-    comments: 2,
+    comments: 0,
 
-    prayers: 12,
+    prayers: 4,
 
     commentEntries: [
 
@@ -39,9 +39,9 @@ postsMAJ.createPost({
 
     id: "post_02",
 
-    page: "right",
+    page: "left",
 
-    x: 8,
+    x: 30,
     y: 10,
     width: 68,
 

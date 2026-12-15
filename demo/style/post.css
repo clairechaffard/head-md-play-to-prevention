@@ -1,5 +1,60 @@
+/* ------------------------------------------------------------------
+   Post frame: two gold lines, ruled by hand, manuscript style.
+   ::before draws the outer line, ::after the inner one.
+   The gap between the lines is narrow on the top, left and right,
+   and wide at the bottom, where the action icons sit.
+   Each side is a slightly different thickness, and the gold shifts
+   in tone along the lines, like paint laid down against a ruler.
+   ------------------------------------------------------------------ */
 .post {
+    --frame-line: 4px;         /* thickest line, used for spacing */
+    --frame-gap: 7px;          /* space between the lines: top, left, right */
+    --frame-band: 56px;        /* space between the lines at the bottom (icons) */
+    --frame-inner-padding: 14px;
+    --frame-gold: linear-gradient(135deg,
+        #B79D44, #9E7E3A 18%, #B39645 35%, #A3844A 52%,
+        #B79D44 68%, #9E7E3A 84%, #AC8F42);
+
     position: absolute;
+    box-sizing: border-box;
+    padding:
+        calc(2 * var(--frame-line) + var(--frame-gap) + var(--frame-inner-padding))
+        calc(2 * var(--frame-line) + var(--frame-gap) + var(--frame-inner-padding) + 2px)
+        calc(2 * var(--frame-line) + var(--frame-band) + var(--frame-inner-padding))
+        calc(2 * var(--frame-line) + var(--frame-gap) + var(--frame-inner-padding));
+}
+
+.post::before,
+.post::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-style: solid;
+    border-image: var(--frame-gold) 1;
+}
+
+/* outer line */
+.post::before {
+    inset: 0;
+    border-width: 4px 3.5px 4px 3px;
+}
+
+/* inner line */
+.post::after {
+    top: calc(var(--frame-line) + var(--frame-gap));
+    left: calc(var(--frame-line) + var(--frame-gap));
+    right: calc(var(--frame-line) + var(--frame-gap));
+    bottom: calc(var(--frame-line) + var(--frame-band));
+    border-width: 3.5px 3px 3.5px 3.5px;
+}
+
+/* The icons sit in the wide band between the two bottom lines. */
+.post > .post-actions {
+    position: absolute;
+    left: calc(2 * var(--frame-line) + var(--frame-gap) + var(--frame-inner-padding));
+    right: calc(2 * var(--frame-line) + var(--frame-gap) + var(--frame-inner-padding));
+    bottom: var(--frame-line);
+    height: var(--frame-band);
 }
 
 .player-post-draft .post-actions {

@@ -58,9 +58,11 @@ const postsMAJ = {
         prayerCount.textContent = prayers;
 
         const prayerButton = article.querySelector(".prayer-button");
+        const prayerIcon = prayerButton.querySelector("img");
 
         prayerButton.addEventListener("click", () => {
             prayerCount.textContent = Number(prayerCount.textContent) + 1;
+            prayerIcon.src = "../assets/posts/slaycol.png";
         });
 
         const container = page === "left"
