@@ -6,7 +6,7 @@ postsMAJ.createPost({
 
     x: 30,
     y: 10,
-    width: 40,
+    width: 72,
 
     username: "neonAngl",
 
@@ -25,13 +25,13 @@ postsMAJ.createPost({
     commentEntries: [
         {
             username: "qweencece",
-            date: "October 3rd, 2005 · 06:21 PM",
+            date: "18:21 Monday October 3, 2005",
             profileIcon: "../assets/profiles/default.jpg",
             text: "bruuuuh his pen ??? "
         },
         {
             username: "Or3liα333",
-            date: "October 3rd, 2005 · 06:24 PM",
+            date: "18:24 Monday October 3, 2005",
             profileIcon: "../assets/profiles/default.jpg",
             text: " NO WAY ?! "
         }
@@ -39,7 +39,7 @@ postsMAJ.createPost({
 
     scriptedComment: {
         username: "sparklizz",
-        date: "October 3rd, 2005 · 06:30 PM",
+        date: "18:31 Monday October 3, 2005",
         profileIcon: "../assets/profiles/default.jpg",
         text: "What do you think about the fact that there is no enough fantasy in our world ? like why there is no unicorn ? or magic spell ???? "
     }
@@ -55,13 +55,13 @@ postsMAJ.createPost({
 
     x: 8,
     y: 10,
-    width: 42,
+    width: 72,
 
     username: "neonAngl",
 
     profileIcon: "../assets/profiles/default.jpg",
 
-    timestamp: "September 4th, 02:20 PM",
+    timestamp: "9:05 Tuesday October 4, 2005",
 
     timelineTime: 10,
 
@@ -73,7 +73,7 @@ postsMAJ.createPost({
 
     scriptedComment: {
         username: "sparklizz",
-        date: "October 4th, 2005 · 02:28 PM",
+        date: "12:34 Tuesday October 4, 2005",
         profileIcon: "../assets/profiles/default.jpg",
         text: "ME !!!! "
     }
@@ -89,13 +89,13 @@ postsMAJ.createPost({
 
     x: 30,
     y: 30,
-    width: 40,
+    width: 72,
 
-    username: "ⵜgardeniaⵜ ",
+    username: "or3lia333",
 
     profileIcon: "../assets/profiles/default.jpg",
 
-    timestamp: "September 5th, 11:15 AM",
+    timestamp: "11:53 Wednesday October 5, 2005",
 
     delayAfterVisit: 5,
 
@@ -108,25 +108,65 @@ postsMAJ.createPost({
     commentEntries: [
         {
             username: "qweencece",
-            date: "October 3rd, 2005 · 06:21 PM",
+            date: "12:01 Wednesday October 5, 2005",
             profileIcon: "../assets/profiles/default.jpg",
             text: "Best idea of the century ^ o ^ "
         },
         {
             username: "ⵜgardeniaⵜ",
-            date: "October 3rd, 2005 · 06:24 PM",
+            date: "14:10 Wednesday October 5, 2005",
             profileIcon: "../assets/profiles/default.jpg",
-            text: "you are obsessed ? "
+            text: "Aren't you all obsessed ? "
         }
     ],
 
     scriptedComment: {
         username: "sparklizz",
-        date: "September 5th, 2005 · 11:20 AM",
+        date: "16:16 wednesday October 5, 2005",
         profileIcon: "../assets/profiles/default.jpg",
-        text: "I love pandi panda of Chantal Goya ..."
+        text: "waouf"
     }
 
 });
+
+postsMAJ.configurePlayerPosts([
+    {
+        spread: 1,
+        x: 8,
+        y: 48,
+        width: 72,
+        username: "sparklizz",
+        profileIcon: "../assets/profiles/default.jpg",
+        timestamp: "15:28 Saturday October 8, 2005",
+        text: "I love Aya's COOKIES", 
+        scriptedComment: {
+        username: "sparklizz",
+        date: "16:16 wednesday October 5, 2005",
+        profileIcon: "../assets/profiles/default.jpg",
+        text: "waouf"
+    }
+    },
+    {
+        spread: 2,
+        x: 8,
+        y: 48,
+        width: 72,
+        username: "sparklizz",
+        profileIcon: "../assets/profiles/default.jpg",
+        timestamp: "9:36 Monday October 10, 2005",
+        text: "What do you think of Chantal Goya song ? "
+    }, 
+        {
+        spread: 3,
+        x: 8,
+        y: 48,
+        width: 72,
+        username: "sparklizz",
+        profileIcon: "../assets/profiles/default.jpg",
+        timestamp: "9:36 Monday October 17, 2005",
+        text: "miaou miaou"
+    }, 
+
+]);
 
 Timeline.play();

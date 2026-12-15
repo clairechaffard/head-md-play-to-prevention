@@ -2,6 +2,15 @@
     position: absolute;
 }
 
+.player-post-draft .post-actions {
+    display: none;
+}
+
+.player-post-text {
+    outline: none;
+    white-space: pre-wrap;
+}
+
 .post-profile-icon {
     width: 36px;
     height: 36px;

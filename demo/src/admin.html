@@ -16,8 +16,6 @@
 
 </head>
 
-<!-- TODO Urgently : write and publish a post, focus on tab -->
-
 <body>
     <main id="game-container">
         <section id="book-container">
@@ -33,7 +31,14 @@
                 <div class="page" id="right-page">
 
                     <div class="page-content" id="right-page-content">
-                        <!-- Dynamic content -->
+                        <button id="player-post-compose-button" class="player-post-compose-button"
+                            type="button" aria-label="Write a post" hidden>
+                            <img src="../assets/posts/pencil.png" alt="">
+                        </button>
+                        <div id="player-post-actions" class="player-post-actions" hidden>
+                            <button id="player-post-cancel" type="button">Cancel</button>
+                            <button id="player-post-publish" type="button" disabled>Publish</button>
+                        </div>
                     </div>
 
                 </div>

@@ -3,6 +3,8 @@ const postsMAJ = {
     posts: [],
     currentSpread: 1,
     activeCommentPost: null,
+    playerPosts: [],
+    activePlayerPost: null,
 
     createPost({
         id,
@@ -69,6 +71,8 @@ const postsMAJ = {
             id,
             page,
             spread,
+            x,
+            width,
             timelineTime,
             delayAfterVisit,
             commentEntries: commentEntries.map(comment => ({ ...comment })),
@@ -91,6 +95,136 @@ const postsMAJ = {
 
         return postData;
 
+    },
+
+    configurePlayerPosts(configurations) {
+        const spreads = configurations.map(config => config.spread || 1);
+        if (new Set(spreads).size !== spreads.length) {
+            throw new Error("Configure only one player post per spread.");
+        }
+
+        this.playerPosts = configurations.map(config => {
+            const spread = config.spread || 1;
+            const post = this.createPost({
+                ...config,
+                id: `player-post-${spread}`,
+                page: "right",
+                spread,
+                timelineTime: Number.POSITIVE_INFINITY,
+                text: ""
+            });
+            post.playerText = config.text;
+            post.playerProgress = 0;
+            post.playerPublished = false;
+            post.element.classList.add("player-post-draft");
+            return post;
+        });
+        this.updatePlayerPostComposer();
+    },
+
+    updatePlayerPostComposer() {
+        const composeButton = document.getElementById("player-post-compose-button");
+        const actions = document.getElementById("player-post-actions");
+        if (!composeButton || !actions) return;
+
+        const post = this.playerPosts.find(item => item.spread === this.currentSpread);
+        composeButton.hidden =
+            !post || post.playerPublished || this.activePlayerPost !== null;
+        actions.hidden = this.activePlayerPost === null;
+    },
+
+    beginPlayerPost() {
+        if (this.activePlayerPost) return;
+        const post = this.playerPosts.find(item => item.spread === this.currentSpread);
+        if (!post || post.playerPublished) return;
+
+        const textElement = post.element.querySelector(".post-text");
+        textElement.id = "player-post-text-editor";
+        textElement.classList.add("player-post-text");
+        textElement.tabIndex = 0;
+        textElement.setAttribute("role", "textbox");
+        textElement.setAttribute("aria-readonly", "true");
+        textElement.setAttribute("aria-label", "Press any key to reveal the post");
+
+        const value = document.createElement("span");
+        value.className = "comment-draft-value";
+        const cursor = document.createElement("span");
+        cursor.className = "comment-typing-cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        textElement.append(value, cursor);
+
+        const availableWidth = 100 - post.x;
+        post.element.style.width = `${Math.max(post.width, Math.min(72, availableWidth))}%`;
+        post.playerProgress = 0;
+        this.activePlayerPost = post;
+        post.visible = true;
+        post.element.style.display = "block";
+        document.getElementById("player-post-publish").disabled =
+            Array.from(post.playerText).length > 0;
+        this.updatePlayerPostComposer();
+        textElement.focus();
+    },
+
+    handlePlayerPostKeydown(event) {
+        if (
+            !this.activePlayerPost
+            || event.target.id !== "player-post-text-editor"
+        ) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.key.length !== 1 && event.key !== "Enter") return;
+
+        event.preventDefault();
+        const post = this.activePlayerPost;
+        const target = Array.from(post.playerText);
+        post.playerProgress = Math.min(post.playerProgress + 1, target.length);
+        event.target.querySelector(".comment-draft-value").textContent =
+            target.slice(0, post.playerProgress).join("");
+        document.getElementById("player-post-publish").disabled =
+            post.playerProgress < target.length;
+    },
+
+    cancelPlayerPost() {
+        const post = this.activePlayerPost;
+        if (!post) return;
+
+        const textElement = post.element.querySelector(".post-text");
+        textElement.textContent = "";
+        textElement.removeAttribute("id");
+        textElement.removeAttribute("tabindex");
+        textElement.removeAttribute("role");
+        textElement.removeAttribute("aria-readonly");
+        textElement.removeAttribute("aria-label");
+        textElement.classList.remove("player-post-text");
+
+        post.element.style.width = `${post.width}%`;
+        post.playerProgress = 0;
+        this.activePlayerPost = null;
+        this.hidePost(post.id);
+        document.getElementById("player-post-publish").disabled = true;
+        this.updatePlayerPostComposer();
+    },
+
+    publishPlayerPost() {
+        const post = this.activePlayerPost;
+        if (!post || post.playerPublished) return;
+        if (post.playerProgress < Array.from(post.playerText).length) return;
+
+        const textElement = post.element.querySelector(".post-text");
+        textElement.textContent = post.playerText;
+        textElement.removeAttribute("id");
+        textElement.removeAttribute("tabindex");
+        textElement.removeAttribute("role");
+        textElement.removeAttribute("aria-readonly");
+        textElement.removeAttribute("aria-label");
+        textElement.classList.remove("player-post-text");
+        post.element.classList.remove("player-post-draft");
+
+        post.element.style.width = `${post.width}%`;
+        post.timelineTime = Timeline.currentTime;
+        post.playerPublished = true;
+        this.activePlayerPost = null;
+        this.showPost(post.id);
+        this.updatePlayerPostComposer();
     },
 
     openComments(id) {
@@ -194,6 +328,10 @@ const postsMAJ = {
         this.currentSpread = Math.max(1, spread);
         Timeline.enterSpread(this.currentSpread);
 
+        if (this.activePlayerPost && this.activePlayerPost.spread !== this.currentSpread) {
+            this.cancelPlayerPost();
+        }
+
         this.posts.forEach(post => {
             post.element.style.display =
                 post.visible && post.spread === this.currentSpread ? "block" : "none";
@@ -203,9 +341,29 @@ const postsMAJ = {
         const previousPageButton = document.getElementById("previous-page");
         if (pageIndicator) pageIndicator.textContent = `Spread ${this.currentSpread}`;
         if (previousPageButton) previousPageButton.disabled = this.currentSpread === 1;
+        this.updatePlayerPostComposer();
     }
 
 };
+
+const playerPostComposeButton = document.getElementById("player-post-compose-button");
+if (playerPostComposeButton) {
+    playerPostComposeButton.addEventListener("click", () => {
+        postsMAJ.beginPlayerPost();
+    });
+
+    document.getElementById("player-post-cancel").addEventListener("click", () => {
+        postsMAJ.cancelPlayerPost();
+    });
+
+    document.getElementById("player-post-publish").addEventListener("click", () => {
+        postsMAJ.publishPlayerPost();
+    });
+
+    document.getElementById("right-page-content").addEventListener("keydown", event => {
+        postsMAJ.handlePlayerPostKeydown(event);
+    });
+}
 
 const commentsDialog = document.getElementById("comments-dialog");
 if (commentsDialog) {
