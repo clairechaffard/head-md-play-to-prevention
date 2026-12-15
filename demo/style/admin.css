@@ -23,24 +23,31 @@
 
 .book-tab img {
     display: block;
-    width: 70%;
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+}
+
+.comment-compose-button img {
+    display: block;
+    width: 10%;
     height: auto;
     object-fit: contain;
 }
 
 #classPage {
-    top: 89%;
+    top: 90%;
     left: 55%;
 }
 
 #adminPage {
-    top: 99%;
-    left: 60%;
+    top: 9%;
+    left: 50%;
 }
 
 #friendsPage {
-    top: 89%;
-    left: 65%;
+    top: 90%;
+    left: 60%;
 }
 
 .book-tab:hover {
@@ -94,7 +101,7 @@
 
 .player-post-compose-button {
     position: absolute;
-    right: 4%;
+    right: 30%;
     bottom: 4%;
     z-index: 21;
     padding: 6px;
@@ -110,8 +117,8 @@
 
 .player-post-compose-button img {
     display: block;
-    width: 34px;
-    height: 34px;
+    width: 62px;
+    height: 62px;
     object-fit: contain;
 }
 
@@ -155,3 +162,5 @@
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+
